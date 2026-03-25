@@ -1,6 +1,5 @@
 :root {
   --blue-900: #1f3fa6;
-  --blue-800: #2647b7;
   --blue-500: #2d65f3;
   --page-bg: #f3f4f7;
   --surface: #ffffff;
@@ -19,6 +18,10 @@ body {
   font-family: "Inter", sans-serif;
   color: var(--text-main);
   background: var(--page-bg);
+}
+
+button {
+  font-family: inherit;
 }
 
 .top-header {
@@ -59,7 +62,6 @@ body {
   margin: 0;
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.2px;
 }
 
 .brand-subtitle {
@@ -101,9 +103,11 @@ body {
   gap: 24px;
 }
 
-.links-strip a {
+.links-strip button {
   color: #fff;
-  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   font-size: 15px;
   font-weight: 500;
 }
@@ -116,14 +120,17 @@ body {
   padding: 0 24px 16px;
 }
 
-.main-nav a {
+.main-nav button {
   color: rgba(255, 255, 255, 0.9);
-  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   font-size: 15px;
   font-weight: 500;
+  padding: 0;
 }
 
-.main-nav a.active {
+.main-nav button.active {
   color: #fff;
   font-weight: 600;
 }
@@ -214,7 +221,6 @@ body {
   margin: 16px 0 6px;
   font-size: 35px;
   font-weight: 700;
-  letter-spacing: 0.2px;
 }
 
 .stat-card p {
@@ -252,9 +258,12 @@ body {
   font-weight: 600;
 }
 
-.panel-head a {
+.panel-head button {
   text-decoration: none;
   color: #3172d0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   font-weight: 500;
 }
 

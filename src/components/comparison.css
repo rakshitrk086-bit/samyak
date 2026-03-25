@@ -13,18 +13,15 @@
   border-radius: 10px;
   border: 1px solid transparent;
   font-weight: 500;
-  display: none;
 }
 
 .alert-box.success {
-  display: block;
   background: #e9fbf2;
   border-color: #b5ebcf;
   color: #117a49;
 }
 
 .alert-box.error {
-  display: block;
   background: #fff0f3;
   border-color: #fac7d2;
   color: #af1f3f;
@@ -71,10 +68,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-}
-
-.actions-row.single {
-  grid-template-columns: 1fr;
 }
 
 .fetch-options {
@@ -148,36 +141,6 @@
 
 .hidden-file-input {
   display: none;
-}
-
-.dropzone {
-  border: 2px dashed #cbdaff;
-  border-radius: 12px;
-  background: #f7faff;
-  min-height: 102px;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  margin-top: 12px;
-  padding: 14px;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.dropzone p {
-  margin: 0;
-  font-weight: 600;
-  color: #2550b8;
-}
-
-.dropzone span {
-  margin-top: 4px;
-  color: #6b7280;
-  font-size: 13px;
-}
-
-.dropzone.active {
-  border-color: #2d65f3;
-  background: #ecf3ff;
 }
 
 .file-name {
@@ -280,6 +243,11 @@
 
 .submit-compare-btn:hover {
   transform: translateY(-1px);
+}
+
+.submit-compare-btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
 }
 
 .btn-spinner {

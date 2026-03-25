@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GST 2A V/s PR Comparison</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="comparison.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand-wrap">
+          <div class="brand-icon">G</div>
+          <div>
+            <h1 class="brand-title">GSTR-2A Reconciliation</h1>
+            <p class="brand-subtitle">GST Portal Integration</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="icon-strip">
+            <button class="icon-btn" aria-label="Notifications"><span class="icon">🔔</span></button>
+            <button class="icon-btn" aria-label="Starred"><span class="icon">☆</span></button>
+            <button class="icon-btn" aria-label="Apps"><span class="icon">⌂</span></button>
+            <button class="icon-btn" aria-label="User Profile"><span class="icon">◯</span></button>
+          </div>
+          <div class="links-strip">
+            <a href="#">Help</a>
+            <a href="#">Settings</a>
+          </div>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Dashboard</a>
+        <a href="#">Data Import</a>
+        <a href="#">Reconciliation</a>
+        <a href="comparison.html" class="active">GST 2A V/s PR</a>
+        <a href="#">Reports</a>
+      </nav>
+    </header>
+
+    <main class="main-container comparison-page">
+      <section class="page-head comparison-title">
+        <h2>GST 2A V/s PR Comparison</h2>
+        <p>Upload or fetch GST 2A and PR data to compare reconciliation records.</p>
+      </section>
+
+      <div id="alertBox" class="alert-box" role="status" aria-live="polite"></div>
+
+      <section class="comparison-grid">
+        <article class="compare-card" id="gst2aCard">
+          <div class="compare-head">
+            <h3>GST 2A</h3>
+            <span class="chip">Left Source</span>
+          </div>
+
+          <div class="actions-row">
+            <button class="control-btn primary" id="uploadGst2aBtn">⬆ Upload GST 2A</button>
+            <button class="control-btn" id="fetchGst2aBtn">↻ Fetch GST 2A</button>
+          </div>
+
+          <div class="fetch-options">
+            <div class="fetch-field full">
+              <label for="gst2aFetchGstin">GSTIN</label>
+              <input id="gst2aFetchGstin" type="text" maxlength="15" placeholder="Enter GSTIN" />
+            </div>
+            <div class="fetch-field">
+              <label for="gst2aFetchMonth">Month</label>
+              <select id="gst2aFetchMonth">
+                <option value="">Select Month</option>
+                <option value="01">January</option>
+                <option value="02">February</option>
+                <option value="03">March</option>
+                <option value="04">April</option>
+                <option value="05">May</option>
+                <option value="06">June</option>
+                <option value="07">July</option>
+                <option value="08">August</option>
+                <option value="09">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+            <div class="fetch-field">
+              <label for="gst2aFetchYear">Year</label>
+              <select id="gst2aFetchYear">
+                <option value="">Select Year</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+            <div class="fetch-field full">
+              <label for="gst2aFetchOtp">OTP</label>
+              <input id="gst2aFetchOtp" type="text" maxlength="6" inputmode="numeric" placeholder="Enter OTP" />
+            </div>
+          </div>
+
+          <input
+            id="gst2aInput"
+            type="file"
+            class="hidden-file-input"
+            accept=".xlsx,.csv,.jpg,.jpeg,.png,.pdf"
+          />
+
+          <p class="file-name" id="gst2aFileName">No file selected</p>
+
+          <div class="preview-wrap">
+            <h4>Preview</h4>
+            <div class="preview-area" id="gst2aPreview">
+              <p class="muted-placeholder">Upload or fetch data to preview GST 2A.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="compare-card" id="prCard">
+          <div class="compare-head">
+            <h3>PR (Purchase Register)</h3>
+            <span class="chip">Right Source</span>
+          </div>
+
+          <div class="actions-row">
+            <button class="control-btn primary" id="uploadPrBtn">⬆ Upload PR</button>
+            <button class="control-btn" id="fetchPrBtn">↻ Fetch PR</button>
+          </div>
+
+          <div class="fetch-options">
+            <div class="fetch-field full">
+              <label for="prFetchGstin">GSTIN</label>
+              <input id="prFetchGstin" type="text" maxlength="15" placeholder="Enter GSTIN" />
+            </div>
+            <div class="fetch-field">
+              <label for="prFetchMonth">Month</label>
+              <select id="prFetchMonth">
+                <option value="">Select Month</option>
+                <option value="01">January</option>
+                <option value="02">February</option>
+                <option value="03">March</option>
+                <option value="04">April</option>
+                <option value="05">May</option>
+                <option value="06">June</option>
+                <option value="07">July</option>
+                <option value="08">August</option>
+                <option value="09">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+            <div class="fetch-field">
+              <label for="prFetchYear">Year</label>
+              <select id="prFetchYear">
+                <option value="">Select Year</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+            <div class="fetch-field full">
+              <label for="prFetchOtp">OTP</label>
+              <input id="prFetchOtp" type="text" maxlength="6" inputmode="numeric" placeholder="Enter OTP" />
+            </div>
+          </div>
+
+          <input
+            id="prInput"
+            type="file"
+            class="hidden-file-input"
+            accept=".xlsx,.csv,.jpg,.jpeg,.png,.pdf"
+          />
+
+          <p class="file-name" id="prFileName">No file selected</p>
+
+          <div class="preview-wrap">
+            <h4>Preview</h4>
+            <div class="preview-area" id="prPreview">
+              <p class="muted-placeholder">Upload or fetch data to preview PR.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="compare-submit-row">
+        <button class="submit-compare-btn" id="submitCompareBtn">
+          <span class="btn-label">Submit and Compare</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </section>
+
+      <section class="result-section hidden" id="resultSection">
+        <div class="result-head">
+          <h3>Comparison Result</h3>
+          <div class="result-actions">
+            <button id="downloadCsvBtn" class="control-btn">⇩ Download Report</button>
+          </div>
+        </div>
+        <div class="result-group">
+          <h4 class="group-title green">Matched Records</h4>
+          <div class="result-table-wrap"><table class="result-table"><thead><tr><th>Invoice No</th><th>GSTIN</th><th>Amount</th></tr></thead><tbody id="matchedBody"></tbody></table></div>
+        </div>
+        <div class="result-group">
+          <h4 class="group-title red">Missing in GST 2A</h4>
+          <div class="result-table-wrap"><table class="result-table"><thead><tr><th>Invoice No</th><th>GSTIN</th><th>Amount</th></tr></thead><tbody id="missingGst2aBody"></tbody></table></div>
+        </div>
+        <div class="result-group">
+          <h4 class="group-title red">Missing in PR</h4>
+          <div class="result-table-wrap"><table class="result-table"><thead><tr><th>Invoice No</th><th>GSTIN</th><th>Amount</th></tr></thead><tbody id="missingPrBody"></tbody></table></div>
+        </div>
+        <div class="result-group">
+          <h4 class="group-title yellow">Mismatch Data</h4>
+          <div class="result-table-wrap">
+            <table class="result-table">
+              <thead>
+                <tr>
+                  <th>Invoice No</th>
+                  <th>GSTIN (GST 2A)</th>
+                  <th>GSTIN (PR)</th>
+                  <th>Amount (GST 2A)</th>
+                  <th>Amount (PR)</th>
+                </tr>
+              </thead>
+              <tbody id="mismatchBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="comparison.js"></script>
+  </body>
+</html>
